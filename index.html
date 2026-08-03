@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMC Professional Development: Member Insights</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --imc-navy: #0F2044; 
+            --imc-gold: #C99F4A; 
+            --imc-bg-light: #F8FAFC;
+            --imc-blue-light: #E2E8F0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: var(--imc-navy);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+
+        /* Floating Pill Animation for Word Cloud */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating-pill {
+            animation: float 4s ease-in-out infinite;
+        }
+        .float-delay-1 { animation-delay: 0.5s; }
+        .float-delay-2 { animation-delay: 1.2s; }
+        .float-delay-3 { animation-delay: 2.1s; }
+
+        /* Interactive SWOT Cards */
+        .swot-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+        
+        .swot-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(15, 32, 68, 0.15), 0 10px 10px -5px rgba(15, 32, 68, 0.04);
+        }
+
+        .swot-content {
+            max-height: 0;
+            opacity: 0;
+            transition: all 0.4s ease-in-out;
+            transform: translateY(10px);
+        }
+
+        .swot-card:hover .swot-content {
+            max-height: 300px; /* Arbitrary large number to allow expansion */
+            opacity: 1;
+            transform: translateY(0);
+            margin-top: 1rem;
+        }
+
+        .swot-icon-wrapper {
+            transition: transform 0.4s ease;
+        }
+        .swot-card:hover .swot-icon-wrapper {
+            transform: scale(1.1) rotate(5deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen py-10 px-4 md:px-8 flex justify-center">
+
+    <div class="max-w-[1200px] w-full flex flex-col gap-8">
+        
+        <!-- Header -->
+        <header class="text-center bg-white rounded-2xl shadow-md p-8 md:p-12 border-t-8 border-[#0F2044] fade-in-up relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-[#C99F4A] opacity-5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#0F2044] mb-4 tracking-tight">Professional Development Audit</h1>
+            <p class="text-lg md:text-xl text-gray-600 font-light max-w-3xl mx-auto">Visualising member sentiment, current friction points, and the strategic roadmap for the IMC's educational offerings.</p>
+        </header>
+
+        <!-- The Gap: Expectation vs Reality -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 fade-in-up stagger-1">
+            <!-- Goal -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 flex flex-col h-full relative overflow-hidden">
+                <div class="flex items-center gap-4 mb-8 border-b border-gray-100 pb-4">
+                    <div class="w-12 h-12 rounded-full bg-[#E2E8F0] flex items-center justify-center text-[#0F2044] text-xl shrink-0">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-[#0F2044]">The Goal: "Good PD"</h2>
+                        <p class="text-sm text-gray-500 font-medium">What members are looking for</p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap gap-3 justify-center items-center flex-grow py-4">
+                    <span class="floating-pill bg-[#0F2044] text-white px-5 py-2 rounded-full font-semibold shadow-sm text-lg">Relevance</span>
+                    <span class="floating-pill float-delay-1 border-2 border-[#C99F4A] text-[#C99F4A] px-4 py-1.5 rounded-full font-bold">Future Proof</span>
+                    <span class="floating-pill float-delay-2 bg-[#F8FAFC] border border-gray-200 text-[#0F2044] px-6 py-3 rounded-full font-bold shadow-sm text-xl">Skills Capability</span>
+                    <span class="floating-pill float-delay-3 bg-[#C99F4A] text-white px-4 py-2 rounded-full font-medium shadow-sm">Competency</span>
+                    <span class="floating-pill bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-semibold">Innovation</span>
+                    <span class="floating-pill float-delay-1 bg-[#0F2044] text-white px-5 py-2 rounded-full font-bold shadow-sm">Confidence</span>
+                </div>
+            </div>
+
+            <!-- Reality -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 flex flex-col h-full relative overflow-hidden">
+                <div class="absolute inset-0 bg-gray-50 opacity-50 pointer-events-none"></div>
+                <div class="flex items-center gap-4 mb-8 border-b border-gray-100 pb-4 relative z-10">
+                    <div class="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 text-xl shrink-0">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-700">The Reality: Current PD</h2>
+                        <p class="text-sm text-gray-500 font-medium">How the current offering is perceived</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 justify-center items-center flex-grow py-4 relative z-10 opacity-80">
+                    <span class="bg-white border-2 border-gray-300 text-gray-600 px-5 py-3 rounded-full font-bold shadow-sm text-lg italic">Disjointed Journey</span>
+                    <span class="bg-gray-200 text-gray-700 px-4 py-2 rounded-full font-semibold">Fractured</span>
+                    <span class="bg-white border border-gray-200 text-gray-500 px-3 py-1 rounded-full text-sm">Not getting any</span>
+                    <span class="bg-gray-100 text-gray-600 px-6 py-3 rounded-full font-bold shadow-sm text-xl italic">Nothing interesting</span>
+                    <span class="border-2 border-gray-300 text-gray-500 px-4 py-1.5 rounded-full font-medium">Requirement</span>
+                    <span class="bg-gray-200 text-gray-600 px-3 py-1 rounded-full text-sm font-bold">Access issues</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SWOT Breakdown -->
+        <h2 class="text-2xl font-bold text-[#0F2044] text-center mt-6 fade-in-up stagger-2">Analysis of Current Offerings</h2>
+        
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 fade-in-up stagger-2">
+            
+            <!-- Strengths -->
+            <div class="swot-card bg-white rounded-2xl shadow-sm border-t-4 border-[#C99F4A] p-6 lg:p-8 cursor-pointer flex flex-col relative z-10">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-[#C99F4A] mb-1">What Works</p>
+                        <h3 class="text-2xl font-bold text-[#0F2044]">Strengths</h3>
+                    </div>
+                    <div class="swot-icon-wrapper w-14 h-14 rounded-full bg-[#FFFBF0] flex items-center justify-center text-[#C99F4A] text-2xl shrink-0">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                </div>
+                
+                <p class="text-gray-600 mt-4 text-sm font-medium">The IMC possesses a highly valuable, exclusive anchor product.</p>
+                
+                <div class="swot-content border-t border-gray-100 pt-4">
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-[#C99F4A] mt-0.5 shrink-0"></i>
+                            <span class="text-sm text-gray-700"><strong>ISO 20700 Certification:</strong> Widely viewed as unique, highly relevant, and the core legitimiser of the CMC standard.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-[#C99F4A] mt-0.5 shrink-0"></i>
+                            <span class="text-sm text-gray-700"><strong>Exclusivity:</strong> Members recognize they cannot get this specific training elsewhere.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-[#C99F4A] mt-0.5 shrink-0"></i>
+                            <span class="text-sm text-gray-700"><strong>Thought Leadership:</strong> High quality articles and national conferences are appreciated.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-auto pt-4 text-center text-xs text-gray-400 font-medium uppercase tracking-wider group-hover:hidden opacity-100 transition-opacity">Hover to view insights</div>
+            </div>
+
+            <!-- Weaknesses -->
+            <div class="swot-card bg-white rounded-2xl shadow-sm border-t-4 border-gray-400 p-6 lg:p-8 cursor-pointer flex flex-col relative z-20">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-1">Friction Points</p>
+                        <h3 class="text-2xl font-bold text-[#0F2044]">Weaknesses</h3>
+                    </div>
+                    <div class="swot-icon-wrapper w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 text-2xl shrink-0">
+                        <i class="fas fa-link-slash"></i>
+                    </div>
+                </div>
+                
+                <p class="text-gray-600 mt-4 text-sm font-medium">The delivery and structure are causing disconnects across the member base.</p>
+                
+                <div class="swot-content border-t border-gray-100 pt-4">
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-exclamation-circle text-gray-400 mt-0.5 shrink-0"></i>
+                            <span class="text-sm text-gray-700"><strong>Fragmented Structure:</strong> A severe lack of clearly defined, understandable pathways that map to the whole membership journey.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-exclamation-circle text-gray-400 mt-0.5 shrink-0"></i>
+                            <span class="text-sm text-gray-700"><strong>Lack of Relevance:</strong> Not appealing to younger demographics; fails to provide appropriate challenge based on a person's career stage.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-exclamation-circle text-gray-400 mt-0.5 shrink-0"></i>
+                            <span class="text-sm text-gray-700"><strong>Poor Communication:</strong> Value is unclear, offerings are perceived as limited, and not well published to members.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-auto pt-4 text-center text-xs text-gray-400 font-medium uppercase tracking-wider group-hover:hidden opacity-100 transition-opacity">Hover to view insights</div>
+            </div>
+
+            <!-- Opportunities -->
+            <div class="swot-card bg-[#0F2044] rounded-2xl shadow-md p-6 lg:p-8 cursor-pointer flex flex-col relative z-30">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-[#C99F4A] mb-1">The Roadmap</p>
+                        <h3 class="text-2xl font-bold text-white">Opportunities</h3>
+                    </div>
+                    <div class="swot-icon-wrapper w-14 h-14 rounded-full bg-white/10 flex items-center justify-center text-[#C99F4A] text-2xl shrink-0">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                </div>
+                
+                <p class="text-gray-300 mt-4 text-sm font-medium">Actionable steps to align PD with member expectations and industry needs.</p>
+                
+                <div class="swot-content border-t border-white/20 pt-4">
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-arrow-trend-up text-[#C99F4A] mt-0.5 shrink-0"></i>
+                            <span class="text-sm text-gray-200"><strong>Format Evolution:</strong> Pivot to shorter programs, webinars, on-demand content, and improved learning platform usage.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-arrow-trend-up text-[#C99F4A] mt-0.5 shrink-0"></i>
+                            <span class="text-sm text-gray-200"><strong>Stage-Appropriate Targeting:</strong> Align training with specific stages in the journey. Differentiate between early-career needs and executive needs.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-arrow-trend-up text-[#C99F4A] mt-0.5 shrink-0"></i>
+                            <span class="text-sm text-gray-200"><strong>Captive Audiences:</strong> Deepen engagement with universities and students; utilise Chapters for localized delivery and Mentoring.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-auto pt-4 text-center text-xs text-gray-400 font-medium uppercase tracking-wider group-hover:hidden opacity-100 transition-opacity">Hover to view insights</div>
+            </div>
+
+            <!-- Threats -->
+        <div class="swot-card bg-slate-800 rounded-2xl shadow-md p-6 lg:p-8 cursor-pointer flex flex-col relative z-40">
+            <div class="flex items-start justify-between">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-[#ef4444] mb-1">External Risks</p>
+                    <h3 class="text-2xl font-bold text-white">Threats</h3>
+                </div>
+                <div class="swot-icon-wrapper w-14 h-14 rounded-full bg-white/10 flex items-center justify-center text-[#ef4444] text-2xl shrink-0">
+                    <i class="fas fa-triangle-exclamation"></i>
+                </div>
+            </div>
+            
+            <p class="text-gray-300 mt-4 text-sm font-medium">Competition, resource constraints, and market perception threaten the viability of current offerings.</p>
+            
+            <div class="swot-content border-t border-white/20 pt-4">
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-fire text-[#ef4444] mt-0.5 shrink-0"></i>
+                        <span class="text-sm text-gray-200"><strong>Membership & Demographics:</strong> A low number of active members restricts audience size, and focusing solely on the current aging demographic prevents building for new, younger members.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-fire text-[#ef4444] mt-0.5 shrink-0"></i>
+                        <span class="text-sm text-gray-200"><strong>Value Perception:</strong> A lack of understanding of tangible benefits leads to "no incentive to buy," especially when development is viewed as expensive and slow.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-fire text-[#ef4444] mt-0.5 shrink-0"></i>
+                        <span class="text-sm text-gray-200"><strong>Marketing & Pricing:</strong> Programs are poorly marketed and face stiff competition from cheaper, better-produced content on freely accessible platforms (e.g., YouTube).</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="mt-auto pt-4 text-center text-xs text-gray-400 font-medium uppercase tracking-wider group-hover:hidden opacity-100 transition-opacity">Hover to view insights</div>
+        </div>
+
+    </section>
+
+    <!-- Strategic Mandate -->
+    <section class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 md:p-12 fade-in-up stagger-3 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#0F2044] via-[#C99F4A] to-[#0F2044]"></div>
+        
+        <div class="text-center mb-10">
+            <div class="w-16 h-16 rounded-full bg-[#E2E8F0] mx-auto flex items-center justify-center text-[#0F2044] text-2xl mb-4">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <h3 class="text-3xl font-bold text-[#0F2044] mb-3">Execution Strategy</h3>
+            <p class="text-gray-600 max-w-2xl mx-auto font-medium">To achieve a successful PD program, the IMC must execute on these three core themes identified by the membership.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Theme 1 -->
+            <div class="bg-[#F8FAFC] rounded-xl p-6 border border-gray-100 relative">
+                <div class="absolute -top-4 -left-4 w-10 h-10 rounded-full bg-[#0F2044] text-white flex items-center justify-center font-bold text-lg shadow-md">1</div>
+                <h4 class="text-xl font-bold text-[#0F2044] mb-3 mt-2">Confirm Pathways</h4>
+                <p class="text-sm text-gray-600 mb-4">Establish clearly defined journeys that align directly with specific membership levels and the CMC competency framework.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs bg-white border border-gray-200 text-gray-600 px-2 py-1 rounded font-semibold">Alignment</span>
+                    <span class="text-xs bg-white border border-gray-200 text-gray-600 px-2 py-1 rounded font-semibold">Structure</span>
+                </div>
+            </div>
+
+            <!-- Theme 2 -->
+            <div class="bg-[#F8FAFC] rounded-xl p-6 border border-gray-100 relative">
+                <div class="absolute -top-4 -left-4 w-10 h-10 rounded-full bg-[#C99F4A] text-white flex items-center justify-center font-bold text-lg shadow-md">2</div>
+                <h4 class="text-xl font-bold text-[#0F2044] mb-3 mt-2">Agility & Innovation</h4>
+                <p class="text-sm text-gray-600 mb-4">Pivot away from slow, static learning. Deliver modern, experiential programs with highly relevant, up-to-date content.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs bg-white border border-gray-200 text-gray-600 px-2 py-1 rounded font-semibold">Experiential Learning</span>
+                    <span class="text-xs bg-white border border-gray-200 text-gray-600 px-2 py-1 rounded font-semibold">Modern Programs</span>
+                </div>
+            </div>
+
+            <!-- Theme 3 -->
+            <div class="bg-[#F8FAFC] rounded-xl p-6 border border-gray-100 relative">
+                <div class="absolute -top-4 -left-4 w-10 h-10 rounded-full bg-slate-600 text-white flex items-center justify-center font-bold text-lg shadow-md">3</div>
+                <h4 class="text-xl font-bold text-[#0F2044] mb-3 mt-2">Demographic Relevance</h4>
+                <p class="text-sm text-gray-600 mb-4">Design offerings that are highly desirable to younger cohorts while maintaining value and inclusivity across all career stages.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs bg-white border border-gray-200 text-gray-600 px-2 py-1 rounded font-semibold">Inclusivity</span>
+                    <span class="text-xs bg-white border border-gray-200 text-gray-600 px-2 py-1 rounded font-semibold">Younger Cohort Focus</span>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>
